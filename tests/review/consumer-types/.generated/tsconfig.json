@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../payload-types.ts",
+    "../app/**/*.tsx"
+  ]
+}

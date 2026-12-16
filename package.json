@@ -1,0 +1,107 @@
+{
+  "name": "@clearlyinnovative/payload-plugin-document-password",
+  "version": "0.1.2",
+  "description": "Payload CMS 3 per-document password protection with hashed secrets and signed unlock cookies",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js"
+    },
+    "./next": {
+      "types": "./dist/next/index.d.ts",
+      "import": "./dist/next/index.js"
+    },
+    "./admin": {
+      "types": "./dist/admin/index.d.ts",
+      "import": "./dist/admin/index.js"
+    }
+  },
+  "bin": {
+    "document-password-doctor": "./scripts/doctor.mjs"
+  },
+  "files": [
+    "dist",
+    "scripts/doctor.mjs",
+    "README.md",
+    "CHANGELOG.md",
+    "MIGRATION.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vitest run tests/e2e",
+    "test:watch": "vitest",
+    "dev": "next dev dev",
+    "dev:payload": "cross-env PAYLOAD_CONFIG_PATH=./dev/payload.config.ts payload",
+    "dev:generate-importmap": "npm run dev:payload -- generate:importmap",
+    "dev:generate-types": "npm run dev:payload -- generate:types",
+    "generate:importmap": "npm run dev:generate-importmap",
+    "generate:types": "npm run dev:generate-types",
+    "doctor": "node scripts/doctor.mjs",
+    "doctor:verify": "node scripts/verify-doctor.mjs",
+    "validate": "npm test && npm run typecheck && npm run doctor:verify",
+    "docs:dev": "DOCS_BASE=/ vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "DOCS_BASE=/ vitepress preview docs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "plugin",
+    "password",
+    "protection",
+    "security"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@payloadcms/ui": "^3.0.0",
+    "payload": "^3.0.0",
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@payloadcms/ui": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@clearlyinnovative/payload-plugin-document-password": "file:",
+    "@payloadcms/db-sqlite": "^3.96.0",
+    "@payloadcms/graphql": "^3.96.0",
+    "@payloadcms/next": "^3.96.0",
+    "@payloadcms/ui": "^3.96.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "cross-env": "^7.0.3",
+    "graphql": "^16.11.0",
+    "ioredis": "^5.11.1",
+    "mermaid": "^11.4.1",
+    "next": "^15.4.0",
+    "payload": "^3.96.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sass": "^1.85.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.7.2",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-mermaid": "^2.0.17",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Clearly Innovative"
+}

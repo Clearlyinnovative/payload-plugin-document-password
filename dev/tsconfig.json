@@ -1,0 +1,62 @@
+{
+  "extends": "../tsconfig.json",
+  "exclude": [],
+  "include": [
+    "**/*.js",
+    "**/*.jsx",
+    "**/*.mjs",
+    "**/*.cjs",
+    "**/*.ts",
+    "**/*.tsx",
+    "../src/**/*.ts",
+    "../src/**/*.tsx",
+    "next.config.mjs",
+    ".next/types/**/*.ts"
+  ],
+  "compilerOptions": {
+    "baseUrl": "./",
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2022"
+    ],
+    "jsx": "preserve",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@payload-config": [
+        "./payload.config.ts"
+      ],
+      "@clearlyinnovative/payload-plugin-document-password": [
+        "../src/index.ts"
+      ],
+      "@clearlyinnovative/payload-plugin-document-password/client": [
+        "../src/client/index.ts"
+      ],
+      "@clearlyinnovative/payload-plugin-document-password/next": [
+        "../src/next/index.ts"
+      ],
+      "@clearlyinnovative/payload-plugin-document-password/admin": [
+        "../src/admin/index.ts"
+      ]
+    },
+    "noEmit": true,
+    "emitDeclarationOnly": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "types": [
+      "node"
+    ],
+    "allowJs": true,
+    "incremental": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true
+  }
+}

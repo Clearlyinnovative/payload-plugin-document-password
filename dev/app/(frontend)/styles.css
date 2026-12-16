@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  background: #f6f7f9;
+  color: #111;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #d9dee7;
+  background: #fff;
+}
+
+.site-header a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-header nav a {
+  font-weight: 500;
+}
+
+.site-main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.page-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.page-list li {
+  margin: 0 0 0.75rem;
+}
+
+.page-list a {
+  color: #0b57d0;
+}
+
+.locked-note {
+  padding: 0.75rem 1rem;
+  border: 1px solid #d9dee7;
+  background: #fff;
+  margin-bottom: 1rem;
+}
+
+.unlock-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 20rem;
+}
+
+.unlock-form input,
+.unlock-form button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+}
+
+.share-mint {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #d9dee7;
+}
+
+.share-mint button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+}
+
+.share-mint-error {
+  color: #b42318;
+}
+
+.share-mint-url {
+  word-break: break-all;
+}

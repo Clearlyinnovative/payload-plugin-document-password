@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Unit + e2e + typecheck + doctor fixtures
+        run: npm run validate
+      - name: Doctor against good consumer fixture (must pass)
+        run: node scripts/doctor.mjs --project fixtures/doctor-consumer-good
+      - name: Doctor against bad consumer fixture (must fail)
+        run: |
+          if node scripts/doctor.mjs --project fixtures/doctor-consumer-bad; then
+            echo "expected doctor to fail on bad fixture" >&2
+            exit 1
+          fi

@@ -1,0 +1,109 @@
+{
+ "unlock": {
+  "status": 200,
+  "body": {
+   "ok": true
+  },
+  "setCookie": "payload-pp.pages.2=eyJ0eXAiOiJ1bm…; Max-Age=7200; Path=/; HttpOnly; SameSite=Lax"
+ },
+ "cookies": [
+  {
+   "name": "payload-pp.pages.2",
+   "value": "eyJ0eXAiOiJ1bm…",
+   "domain": "localhost",
+   "path": "/",
+   "expires": 1797442831.731267,
+   "httpOnly": true,
+   "secure": false,
+   "sameSite": "Lax"
+  }
+ ],
+ "mint": {
+  "status": 200,
+  "body": {
+   "url": "http://localhost:3217/pages/2/preview?token=eyJ0eXAiOiJzaG…",
+   "expiresInSeconds": 3600
+  }
+ },
+ "anonMint": {
+  "status": 403,
+  "body": {
+   "error": "Forbidden"
+  }
+ },
+ "redeemLandedOn": "http://localhost:3217/pages/2",
+ "changeStatus": 200,
+ "oldShare": 401,
+ "rate": {
+  "attempt": 6,
+  "status": 429,
+  "retryAfter": "59",
+  "body": {
+   "ok": false,
+   "error": "Too many unlock attempts"
+  }
+ },
+ "stub": {
+  "path": "/api/pages/2",
+  "status": 200,
+  "cacheControl": "private, no-store",
+  "vary": "Sec-CH-Prefers-Color-Scheme, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Cookie, Accept-Encoding",
+  "body": {
+   "id": 2,
+   "passwordProtected": true,
+   "slug": "atlas-2-launch",
+   "title": ""
+  }
+ },
+ "slug": {
+  "path": "/api/pages?where[slug][equals]=atlas-2-launch",
+  "status": 200,
+  "cacheControl": "private, no-store",
+  "vary": "Sec-CH-Prefers-Color-Scheme, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Cookie, Accept-Encoding",
+  "body": {
+   "docs": [
+    {
+     "id": 2,
+     "passwordProtected": true,
+     "slug": "atlas-2-launch",
+     "title": ""
+    }
+   ],
+   "hasNextPage": false,
+   "hasPrevPage": false,
+   "limit": 10,
+   "nextPage": null,
+   "page": 1,
+   "pagingCounter": 1,
+   "prevPage": null,
+   "totalDocs": 1,
+   "totalPages": 1
+  }
+ },
+ "bodyFilter": {
+  "path": "/api/pages?where[body][contains]=Atlas",
+  "status": 400,
+  "cacheControl": "private, no-store",
+  "vary": "Sec-CH-Prefers-Color-Scheme, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Cookie, Accept-Encoding",
+  "body": {
+   "errors": [
+    {
+     "message": "Password-protected content: filtering on \"body\" is not allowed. Only id, createdAt, updatedAt, _status, passwordProtection.enabled and the plugin's publicFields can be queried without access."
+    }
+   ]
+  }
+ },
+ "versions": {
+  "path": "/api/pages/versions?where[parent][equals]=2",
+  "status": 403,
+  "cacheControl": "private, no-store",
+  "vary": "Sec-CH-Prefers-Color-Scheme, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Cookie, Accept-Encoding",
+  "body": {
+   "errors": [
+    {
+     "message": "You are not allowed to perform this action."
+    }
+   ]
+  }
+ }
+}

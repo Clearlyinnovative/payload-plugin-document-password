@@ -1,0 +1,44 @@
+Document password — consumer security doctor
+
+Audits app collections + code paths around secure documents (not the plugin).
+NOTE: this is a heuristic aid (source pattern analysis), not a proof of security.
+A passing run does not guarantee no leaks; review dynamic collection slugs,
+indirect loaders and custom helpers manually.
+
+PASS	C-COLLECTIONS
+	Password-protected collections under audit: pages
+PASS	C-PLUGIN-REGISTERED
+	documentPasswordPlugin appears registered in plugins array
+PASS	C-NO-BOOL-USER
+	No Boolean(user) bypass pattern detected
+PASS	C-NO-HASH-READ
+	No passwordProtection.hash reads detected
+PASS	C-HELPER
+	App uses a gated loader helper
+PASS	C-COL-SCAN
+	Scanning collection "pages" config and call sites
+PASS	C-COL-FOUND (src/collections/Pages.ts)
+	Found collection config for "pages"
+WARN	C-COL-PUBLIC-READ (src/collections/Pages.ts)
+	Collection "pages": access.read allows everyone — password gate depends on afterRead + getPasswordGatedDoc for Local API; do not return Local API docs raw
+WARN	C-COL-VERSIONS (src/collections/Pages.ts)
+	Collection "pages": versions/drafts enabled — preview/version reads must use the same gate helper
+PASS	C-COL-CONFIG-REVIEWED (src/collections/Pages.ts)
+	Collection "pages": config reviewed for endpoints, afterRead, access, versions
+PASS	C-GATED-PATH (src/app/(frontend)/page.tsx)
+	Collection "pages": load path uses gate helper
+PASS	C-GATED-PATH (src/app/(frontend)/pages/[id]/page.tsx)
+	Collection "pages": load path uses gate helper
+PASS	C-INTERNAL-CONTEXT-MINT (src/endpoints/mintShareLink.ts)
+	Collection "pages": findByID uses DOCUMENT_PASSWORD_INTERNAL_CONTEXT (trusted mint/unlock load)
+WARN	C-OVERRIDE-TRUE-INTERNAL (src/endpoints/mintShareLink.ts)
+	Collection "pages": overrideAccess:true with internal context — keep server-only (share mint recipe)
+PASS	C-COL-SECURE-PATHS
+	Collection "pages": all detected load/return paths use the gate helper (3 file(s))
+WARN	R-MEDIA
+	Residual: media/file URLs are not gated by document password — protect uploads separately
+WARN	R-SECRET
+	Residual: a leaked payload.secret allows forged unlock cookies — rotate and re-lock
+
+Summary: 12 PASS, 5 WARN, 0 FAIL
+doctor passed

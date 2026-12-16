@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+.unlazy/
+*.log
+.DS_Store
+.next/
+dev/.next/
+dev/*.db
+dev/*.db-*
+dev/media/
+dev/payload-types.ts
+dev/.env
+*.db
+*.db-*
+docs/.vitepress/dist
+docs/.vitepress/cache
+
+# Packed tarballs and rendered video output
+*.tgz
+*.mp4
