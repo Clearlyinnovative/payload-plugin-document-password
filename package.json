@@ -24,7 +24,7 @@
     }
   },
   "bin": {
-    "document-password-doctor": "./scripts/doctor.mjs"
+    "document-password-doctor": "scripts/doctor.mjs"
   },
   "files": [
     "dist",
@@ -103,5 +103,16 @@
   "engines": {
     "node": ">=20"
   },
-  "author": "Clearly Innovative"
+  "author": "Clearly Innovative",
+  "homepage": "https://clearlyinnovative.github.io/payload-plugin-document-password/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clearlyinnovative/payload-plugin-document-password.git"
+  },
+  "bugs": {
+    "url": "https://github.com/clearlyinnovative/payload-plugin-document-password/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
