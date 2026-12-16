@@ -4,29 +4,11 @@ Requires **Node.js 20+**, **Payload 3** (`payload` is a required peer dependency
 
 ## Install the package
 
-The package is **not published to npm yet** and the GitHub repository is private, so there is no `npm install github:...` route. Until it is published, install from a tarball (or a local path). From a checkout of the plugin repo:
-
 ```bash
-npm install
-npm pack   # builds dist from a clean state (prepack) and writes the tarball
-```
-
-Then, in your Payload app:
-
-```bash
-npm install ../payload-plugin-document-password/clearlyinnovative-payload-plugin-document-password-<version>.tgz
-# or, for local iteration against the checkout:
-npm install file:../payload-plugin-document-password
-```
-
-Once the package is published to npm this becomes:
-
-```bash
-# once published
 npm install @clearlyinnovative/payload-plugin-document-password
 ```
 
-The tarball contains `dist/`, `scripts/doctor.mjs`, `README.md`, `CHANGELOG.md`, `MIGRATION.md` and the MIT `LICENSE`. The documentation site is not shipped in the tarball; it lives in the repository (`npm run docs:dev`).
+The package contains `dist/`, `scripts/doctor.mjs`, `README.md`, `CHANGELOG.md`, `MIGRATION.md` and the MIT `LICENSE`. This documentation site is not part of the package; its source is the `docs/` folder of the [GitHub repository](https://github.com/clearlyinnovative/payload-plugin-document-password).
 
 ## Minimal config
 

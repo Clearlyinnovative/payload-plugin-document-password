@@ -37,7 +37,7 @@ export default withMermaid(
         { text: 'Security', link: '/security/' },
         { text: 'API', link: '/api/' },
         {
-          text: '0.1.0',
+          text: '0.1.2',
           items: [
             { text: 'Changelog', link: '/changelog' },
             { text: 'Migration', link: '/migration' },

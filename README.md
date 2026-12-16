@@ -4,20 +4,13 @@ Per-document password gate for Payload CMS 3. Opt a collection in once. Editors 
 
 This is not collection-wide protection. Unlocked documents in the same collection stay public.
 
-**Docs:** the full documentation (guides, API reference, security model, recipes) is a VitePress site built from the `docs/` folder of the source repository. It is not shipped in the npm tarball, so this README is self-contained: install, minimal config, a Next.js page, and a security summary. Once the repository and GitHub Pages are enabled the site is at https://clearlyinnovative.github.io/payload-plugin-document-password/.
+**Docs:** guides, API reference, security model and recipes are at https://clearlyinnovative.github.io/payload-plugin-document-password/. This README is self-contained: install, minimal config, a Next.js page, and a security summary.
 
 ## Install
 
-The package is not published to npm yet and the GitHub repository is private, so install from a tarball:
-
 ```bash
-# in a checkout of this repo (prepack builds dist from a clean state)
-npm install && npm pack
-# in your Payload app
-npm install ../payload-plugin-document-password/clearlyinnovative-payload-plugin-document-password-<version>.tgz
+npm install @clearlyinnovative/payload-plugin-document-password
 ```
-
-Once published: `npm install @clearlyinnovative/payload-plugin-document-password`.
 
 Requires Node.js 20+ and Payload 3 (`payload` is a required peer dependency). Upgrading? See [MIGRATION.md](MIGRATION.md) and [CHANGELOG.md](CHANGELOG.md).
 

@@ -31,15 +31,13 @@
 9. **Share minting.** Guard mint code with `isPrivilegedUnlockUser({ user: req.user })`, sign with `req.payload.secret`, and drop `showHiddenFields: true`. Custom `whitelistUsers` functions replace the default: wrap them in `createWhitelistUsers` so admins keep working.
 10. **Caching.** Protected-collection reads now carry `Cache-Control: private, no-store` and `Vary: Cookie`; do not override this at a CDN.
 
-The package is not on npm yet: install from the tarball (`npm pack`, then `npm install ./clearlyinnovative-payload-plugin-document-password-<version>.tgz`).
-
 # Migration from `payload-plugin-password-protection@0.0.2`
 
 The old Express-era plugin stored weak/plaintext secrets and often bypassed locks for any authenticated user. This package does **not** read the old cookie or field format.
 
 ## Steps
 
-1. Install `@clearlyinnovative/payload-plugin-document-password` (from a tarball until it is published; see [Install](/guide/install)) and remove the old plugin from `plugins`.
+1. Install `@clearlyinnovative/payload-plugin-document-password` (see [Install](/guide/install)) and remove the old plugin from `plugins`.
 2. Add `documentPasswordPlugin({ collections: ['your-slug'], trustedOrigins: ['https://your.app'] })`.
 3. Map old per-document passwords: for each locked doc, set a **new** password in admin, or lock from code with `payload.update({ collection, id, data: { passwordProtection: { password: 'new-pass' } } })` (see [Fields](/api/fields)). Do not copy old plaintext cookie values.
 4. Replace front-end unlock calls with `POST /api/{collection}/{id}/unlock` and `credentials: 'include'`, or use `UnlockForm` from `@clearlyinnovative/payload-plugin-document-password/client`.
