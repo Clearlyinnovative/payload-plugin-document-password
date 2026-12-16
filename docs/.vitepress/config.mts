@@ -19,14 +19,18 @@ export default withMermaid(
     ignoreDeadLinks: [/^https?:\/\/localhost/],
     head: [
       ['meta', { name: 'theme-color', content: '#0f2744' }],
-      ['meta', { name: 'og:type', content: 'website' }],
-      [
-        'meta',
-        {
-          name: 'og:title',
-          content: 'Payload Document Password Plugin',
-        },
-      ],
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:title', content: 'Payload Document Password Plugin' }],
+      ['meta', { property: 'og:description', content: 'Payload CMS 3 per-document password protection. Lock just one page.' }],
+      ['meta', { property: 'og:url', content: 'https://clearlyinnovative.github.io/payload-plugin-document-password/' }],
+      ['meta', { property: 'og:image', content: 'https://clearlyinnovative.github.io/payload-plugin-document-password/og-image.png' }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { property: 'og:image:alt', content: 'Lock just one page: per-document passwords for Payload CMS 3' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:title', content: 'Payload Document Password Plugin' }],
+      ['meta', { name: 'twitter:description', content: 'Payload CMS 3 per-document password protection. Lock just one page.' }],
+      ['meta', { name: 'twitter:image', content: 'https://clearlyinnovative.github.io/payload-plugin-document-password/og-image.png' }],
     ],
     themeConfig: {
       logo: undefined,
