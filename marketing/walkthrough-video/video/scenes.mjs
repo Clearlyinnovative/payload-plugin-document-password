@@ -12,22 +12,33 @@ export const chapters = [
   'Encryption and public fields',
   'Drafts, versions, rate limits',
   'Next.js and the doctor',
-  'Limits and next steps',
+  'Known limits',
+  'Why we built this',
 ]
 
 export const scenes = [
-  // 0 ─ intro
+  // intro
   {
-    ch: 0, id: 'cold-open', type: 'shot', img: '13-site-newsroom',
-    visual: 'Public newsroom: two open pages, one protected page showing only its slug.',
-    marks: [{ box: [426, 442, 1068, 103], label: 'Locked', side: 'right', at: 1 }],
-    lines: [
-      'Your announcement is written, but it is not public yet.',
-      'This plugin for Payload CMS 3 puts a password on that one page, while the others stay open.',
-      'Here is every key feature, from the admin panel to what your visitors see.',
-    ],
+    ch: 0, id: 'hook-problem', type: 'opener',
+    visual: 'One locked page between two public ones: "Lock one page, not your whole site".',
+    lines: ["Your announcement is written, but it's not public yet."],
   },
-  // 1 ─ setup
+  {
+    ch: 0, id: 'hook-api', type: 'code', heading: 'With this plugin, an anonymous API request gets only a stub',
+    code: [
+      'GET /api/pages/2',
+      '200  { "id": 2, "passwordProtected": true,',
+      '       "slug": "atlas-2-launch", "title": "" }',
+    ],
+    hi: [{ rows: [1, 2], at: 0 }],
+    lines: ["And a lock only in your front end leaves the content readable through the API."],
+  },
+  {
+    ch: 0, id: 'hook-plugin', type: 'shot', img: '16-site-password-typed', then: '17-site-unlocked', focus: [380, 150, 1160, 780],
+    visual: 'The password goes in and the full announcement appears (screenshots/17-site-unlocked.png).',
+    lines: ["This plugin for Payload CMS 3 puts a password on that page while the others stay open."],
+  },
+  // setup
   {
     ch: 1, id: 'config', type: 'code', heading: 'payload.config.ts (the demo site)',
     code: [
@@ -50,21 +61,22 @@ export const scenes = [
   {
     ch: 1, id: 'install', type: 'code', heading: 'Terminal',
     code: [
-      '# not on npm yet: install from a tarball',
-      'npm install && npm pack       # in the plugin repo',
-      'npm install ../…/clearlyinnovative-payload-plugin-document-password-0.1.2.tgz',
+      '# install from npm',
+      'npm install @clearlyinnovative/payload-plugin-document-password',
+      '# or',
+      'pnpm add @clearlyinnovative/payload-plugin-document-password',
       '',
       '# then, in your app',
       'npx payload generate:importmap',
       'npx payload generate:types',
     ],
-    hi: [{ rows: [1, 2], at: 0 }, { rows: [5, 6], at: 1 }],
+    hi: [{ rows: [1, 3], at: 0 }, { rows: [6, 7], at: 1 }],
     lines: [
-      'The package is not on npm yet, and the source is private for now. You install it from a tarball.',
+      'Install the plugin from npm, using npm or pnpm.',
       'Then regenerate the import map, so the admin can load the password panel, and regenerate your types.',
     ],
   },
-  // 2 ─ admin
+  // admin
   {
     ch: 2, id: 'pages-list', type: 'shot', img: '01-admin-pages-list',
     visual: 'Admin list of the pages collection.',
@@ -124,7 +136,7 @@ export const scenes = [
       'A new password ends access for everyone who unlocked with the old one. To remove protection, untick the box, apply, and save.',
     ],
   },
-  // 3 ─ visitor
+  // visitor
   {
     ch: 3, id: 'lock', type: 'shot', img: '14-site-lock-screen', focus: [460, 140, 1000, 700],
     visual: 'Public lock screen.',
@@ -171,7 +183,7 @@ export const scenes = [
       'JavaScript cannot read it, and by default it lasts two hours. In production it is also marked Secure.',
     ],
   },
-  // 4 ─ editors + share
+  // editors + share
   {
     ch: 4, id: 'editor', type: 'shot', img: '18-site-signed-in-editor', focus: [380, 150, 1160, 780],
     visual: 'Same public URL while signed in as the admin.',
@@ -214,7 +226,7 @@ export const scenes = [
     marks: [{ box: [600, 175, 720, 629], label: 'Password changed', side: 'right', at: 0 }],
     lines: ['And after a password change, the earlier visitor sees the lock screen again. The old share link now fails too.'],
   },
-  // 5 ─ data
+  // data
   {
     ch: 5, id: 'admin-decrypted', type: 'shot', img: '09-admin-locked-reload', focus: [40, 300, 1100, 600],
     visual: 'Admin shows the embargo notes in plain text on a locked page.',
@@ -261,7 +273,7 @@ export const scenes = [
       'Searching hidden content is refused with a 400, so a query cannot be used to guess what is inside. Make sure anything you list as public really is public.',
     ],
   },
-  // 6 ─ versions + rate limit
+  // versions + rate limit
   {
     ch: 6, id: 'versions', type: 'shot', img: '11-admin-versions',
     visual: 'Admin Versions tab of the locked page.',
@@ -301,7 +313,7 @@ export const scenes = [
       'If you run more than one server, use the Redis rate limiter.',
     ],
   },
-  // 7 ─ next + doctor
+  // next + doctor
   {
     ch: 7, id: 'loader', type: 'code', heading: 'app/(frontend)/pages/[id]/page.tsx  (excerpt)',
     code: [
@@ -360,10 +372,10 @@ export const scenes = [
     hi: [{ rows: [6, 7], at: 0 }],
     lines: ['Remove it, and the app passes. The doctor reads your source code, so it is a helpful aid, not proof of security.'],
   },
-  // 8 ─ limits
+  // limits
   {
     ch: 8, id: 'limits', type: 'list', heading: 'Know the limits',
-    items: ['Images and file URLs are NOT locked', 'No scheduled release: you unlock by saving', 'A leaked payload secret lets tokens be forged', 'Not on npm yet'],
+    items: ['Images and file URLs are NOT locked', 'No scheduled release: you unlock by saving', 'A leaked payload secret lets tokens be forged'],
     hi: [{ rows: [0], at: 0 }, { rows: [1], at: 1 }, { rows: [2], at: 2 }],
     lines: [
       'Before you rely on it, know the limits. Media and file URLs are not protected.',
@@ -371,8 +383,32 @@ export const scenes = [
       'And keep your Payload secret safe, because whoever has it can forge unlock tokens.',
     ],
   },
+  // why
   {
-    ch: 8, id: 'end', type: 'end',
+    ch: 9, id: 'why-gap', type: 'list', heading: "Doesn't this already exist?",
+    items: ['Payload access control: per-user login', 'Older plugin: built for Payload 0.x', 'Site-wide gates: a whole site or static file'],
+    hi: [{ rows: [0], at: 0 }, { rows: [1], at: 1 }, { rows: [2], at: 2 }],
+    lines: [
+      "Doesn't this already exist? Payload's access control is per user login, with no built-in shared password for one document.",
+      'An older plugin was built for Payload 0.x, not Payload 3.',
+      'Site-wide gates, like basic auth, lock a whole site or a static file.',
+    ],
+    say: [
+      "Doesn't this already exist? Payload's access control is per user login, with no built-in shared password for one document.",
+      'An older plugin was built for Payload zero point x, not Payload 3.',
+    ],
+  },
+  {
+    ch: 9, id: 'why-adds', type: 'list', heading: 'What this plugin adds: the lock is enforced in Payload',
+    items: ['REST, GraphQL and the Local API', 'Versions, relationships and populated joins', '400 on filtering by hidden fields', 'Hashed passwords and signed unlock cookies', 'Encryption, share links, editors, rate limits'],
+    hi: [{ rows: [0, 1, 2], at: 0 }, { rows: [3, 4], at: 1 }],
+    lines: [
+      'This plugin enforces the lock inside Payload itself, across its APIs, versions and relationships.',
+      'It also brings hashed passwords, share links and more.',
+    ],
+  },
+  {
+    ch: 9, id: 'end', type: 'end',
     lines: ['One page, one password, and the rest of your site stays open. To learn more, use the link in the description.'],
   },
 ]

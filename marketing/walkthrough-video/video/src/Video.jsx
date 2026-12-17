@@ -8,13 +8,13 @@ const ease = Easing.bezier(0.45, 0, 0.25, 1)
 const ramp = (f, a, b) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease })
 
 // stage: the 16:9 window a screenshot or card lives in
-const ST = { x: 208, y: 70, w: 1504, h: 846 }
+const ST = { x: 240, y: 144, w: 1440, h: 810 }
 
 const Shot = ({ s }) => {
   const f = useCurrentFrame()
   const k = ST.w / 1920
   const [fx, fy, fw, fh] = s.focus ?? [0, 0, 1920, 1080]
-  const zoom = s.focus ? Math.max(1, Math.min(1.75, 1920 / fw, 1080 / fh)) : 1.05
+  const zoom = s.focus ? Math.max(1, Math.min(1.75, 1920 / fw, 1080 / fh) * 0.86) : 1.05
   const p = ramp(f, 6, Math.min(s.dur - 10, 80))
   const drift = 1 + 0.025 * (f / s.dur)
   const z = (1 + (zoom - 1) * p) * drift
@@ -26,6 +26,7 @@ const Shot = ({ s }) => {
     <div style={{ position: 'absolute', left: ST.x, top: ST.y, width: ST.w, height: ST.h, overflow: 'hidden', borderRadius: 14, background: '#fff', boxShadow: '0 30px 80px rgba(0,0,0,.5)' }}>
       <div style={{ position: 'absolute', width: ST.w, height: ST.h, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${z})` }}>
         <Img src={staticFile(`shots/${s.img}.png`)} style={{ width: ST.w, height: ST.h }} />
+        {s.then ? <Img src={staticFile(`shots/${s.then}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: ST.w, height: ST.h, opacity: ramp(f, s.dur * 0.45, s.dur * 0.45 + 10) }} /> : null}
         {(s.marks ?? []).map((m, i) => {
           const at = s.lines[m.at].from
           const o = ramp(f, at + 8, at + 20)
@@ -46,6 +47,47 @@ const Shot = ({ s }) => {
         })}
       </div>
     </div>
+  )
+}
+
+// opening screen: one locked page among public ones
+const Crop = ({ img, box: [x, y, bw, bh], w, style }) => {
+  const k = w / bw
+  return (
+    <div style={{ position: 'absolute', width: w, height: bh * k, overflow: 'hidden', borderRadius: 28 * k, ...style }}>
+      <Img src={staticFile(`shots/${img}.png`)} style={{ position: 'absolute', width: 1920 * k, left: -x * k, top: -y * k }} />
+    </div>
+  )
+}
+
+const PublicPage = ({ title, left, o }) => (
+  <div style={{ position: 'absolute', left, top: 190, width: 400, height: 440, borderRadius: 24, background: '#e9edf4', opacity: 0.55 * o, transform: `translateY(${(1 - o) * 30}px)`, padding: 40, boxSizing: 'border-box' }}>
+    <div style={{ font: `800 46px ${SANS}`, color: NAVY }}>{title}</div>
+    {[100, 92, 96, 70, 88].map((w, i) => <div key={i} style={{ width: `${w}%`, height: 18, borderRadius: 9, background: '#b9c3d3', marginTop: 30 }} />)}
+    <div style={{ position: 'absolute', left: 40, bottom: 30, font: `700 28px ${SANS}`, color: '#2f7d4a' }}>● Public</div>
+  </div>
+)
+
+// everything is readable on the first frame; the lock ring then snaps on and the labels follow
+const Opener = () => {
+  const f = useCurrentFrame()
+  const lock = ramp(f, 10, 24)
+  const pop = 1 + 0.035 * Math.sin(Math.PI * ramp(f, 10, 28))
+  const side = 0.5 + 0.5 * ramp(f, 0, 18)
+  return (
+    <AbsoluteFill style={{ fontFamily: SANS, color: INK, background: `radial-gradient(1200px 800px at 75% 40%, #24406e, ${NAVY} 70%)` }}>
+      <PublicPage title="About" left={170} o={side} />
+      <PublicPage title="Partners" left={1350} o={side} />
+      <Crop img="14-site-lock-screen" box={[600, 175, 720, 629]} w={620} style={{ left: 650, top: 130, transform: `scale(${pop})`, boxShadow: `0 0 0 ${8 * lock}px ${AMBER}, 0 0 ${130 * lock}px rgba(255,180,84,${0.55 * lock}), 0 40px 90px rgba(0,0,0,.55)` }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 730, textAlign: 'center' }}>
+        <div style={{ font: `800 92px ${SANS}`, letterSpacing: -2 }}>Lock <span style={{ color: AMBER }}>one page</span>, not your whole site</div>
+        <div style={{ marginTop: 34 }}>
+          {['Payload CMS 3', 'No visitor accounts', 'Enforced in the API'].map((t, i) => (
+            <span key={t} style={{ display: 'inline-block', font: `600 30px ${SANS}`, padding: '12px 24px', borderRadius: 40, border: '2px solid #3a5180', marginRight: 16, opacity: ramp(f, 24 + i * 8, 34 + i * 8) }}>{t}</span>
+          ))}
+        </div>
+      </div>
+    </AbsoluteFill>
   )
 }
 
@@ -91,19 +133,10 @@ const List = ({ s }) => {
   )
 }
 
-const Caption = ({ lines }) => {
-  const f = useCurrentFrame()
-  const cur = [...lines].reverse().find((l) => f >= l.from)
-  if (!cur) return null
-  return (
-    <div style={{ position: 'absolute', left: 140, right: 140, top: 936, height: 124, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', font: `500 38px/1.35 ${SANS}`, color: INK }}>{cur.text}</div>
-  )
-}
-
 const TopBar = ({ ch }) => (
-  <div style={{ position: 'absolute', left: ST.x, right: ST.x, top: 20, display: 'flex', justifyContent: 'space-between', font: `600 24px ${SANS}`, color: '#8fa0bb' }}>
+  <div style={{ position: 'absolute', left: ST.x, right: ST.x, top: 82, display: 'flex', justifyContent: 'space-between', font: `600 24px ${SANS}`, color: '#8fa0bb' }}>
     <span style={{ color: AMBER }}>{ch ? `${ch}. ${tl.chapters[ch]}` : 'Walkthrough'}</span>
-    <span>Payload document password plugin · 0.1.2</span>
+    <span>Payload document password plugin</span>
   </div>
 )
 
@@ -136,24 +169,24 @@ const End = () => (
   <Center>
     <Lock size={140} />
     <div style={{ font: `700 84px ${SERIF}`, margin: '30px 0 20px' }}>One page. One password.</div>
-    <div style={{ fontSize: 34, color: '#a9b6cc' }}>Payload document password plugin · not yet published to npm</div>
-    <div style={{ font: `600 44px ${MONO}`, color: AMBER, marginTop: 48 }}>[CONTACT-URL]</div>
-    <div style={{ height: 120 }} />
+    <div style={{ fontSize: 34, color: '#a9b6cc' }}>Payload document password plugin, on npm</div>
+    <div style={{ font: `500 30px ${MONO}`, color: INK, marginTop: 36 }}>www.npmjs.com/package/@clearlyinnovative/payload-plugin-document-password</div>
+    <div style={{ font: `600 44px ${MONO}`, color: AMBER, marginTop: 48 }}>Contact: info@clearlyinnovative.com</div>
   </Center>
 )
 
 const Scene = ({ s }) => {
   const f = useCurrentFrame()
-  const o = Math.min(ramp(f, 0, 8), 1 - ramp(f, s.dur - 6, s.dur))
+  const o = Math.min(s.from === 0 ? 1 : ramp(f, 0, 8), 1 - ramp(f, s.dur - 6, s.dur))
   if (s.type === 'chapter') return <AbsoluteFill style={{ opacity: o }}><Chapter s={s} /></AbsoluteFill>
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ opacity: o }}>
-        {s.type === 'shot' ? <Shot s={s} /> : s.type === 'code' ? <Code s={s} /> : s.type === 'list' ? <List s={s} /> : <End />}
-        {s.type === 'end' ? null : <TopBar ch={s.ch} />}
-        <Caption lines={s.lines} />
+        {s.type === 'opener' ? <Opener /> : s.type === 'shot' ? <Shot s={s} /> : s.type === 'code' ? <Code s={s} /> : s.type === 'list' ? <List s={s} /> : <End />}
+        {s.type === 'end' || s.type === 'opener' ? null : <TopBar ch={s.ch} />}
+        {s.audio ? <Audio src={staticFile(s.audio)} /> : null}
       </AbsoluteFill>
-      {s.lines.map((l) => (
+      {(s.audio ? [] : s.lines).map((l) => (
         <Sequence key={l.file} from={l.from} durationInFrames={l.dur + 4} layout="none">
           <Audio src={staticFile(l.file)} />
         </Sequence>
