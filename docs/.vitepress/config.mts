@@ -7,6 +7,31 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
  */
 const base = process.env.DOCS_BASE ?? '/payload-plugin-document-password/'
 
+/**
+ * Google Analytics 4, inlined on every page. Nothing loads or is sent on localhost. The first page
+ * view comes from gtag's `config`; `window.gaPageView`, called by the theme after each client-side
+ * route change, sends one more whenever the path changed. History-based page views must therefore
+ * stay off in the GA4 property, or route changes count twice.
+ */
+const analytics = `(function(){
+var id='G-ZYTT7CRTH8',h=location.hostname;
+if(!h||h==='localhost'||h==='127.0.0.1'||h==='[::1]')return;
+window.dataLayer=window.dataLayer||[];
+function gtag(){window.dataLayer.push(arguments)}
+var last=location.pathname;
+window.gaPageView=function(){
+if(location.pathname===last)return;
+last=location.pathname;
+gtag('event','page_view',{page_location:location.href,page_title:document.title});
+};
+gtag('js',new Date());
+gtag('config',id);
+var s=document.createElement('script');
+s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+id;
+document.head.appendChild(s);
+})();`
+
 export default withMermaid(
   defineConfig({
     title: 'Document Password',
@@ -18,6 +43,7 @@ export default withMermaid(
     // Allow localhost URLs in the local-dev guide (sandbox, not published pages).
     ignoreDeadLinks: [/^https?:\/\/localhost/],
     head: [
+      ['script', {}, analytics],
       ['meta', { name: 'theme-color', content: '#0f2744' }],
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:title', content: 'Payload Document Password Plugin' }],
